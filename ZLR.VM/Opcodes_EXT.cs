@@ -54,9 +54,9 @@ namespace ZLR.VM
                     impl = ZMachine.GetMethodInfo(nameof(ZMachine.SaveAuxiliary));
 
                     il.Emit(OpCodes.Ldarg_0);
-                    LoadOperand(il, 0);
+                    LoadUnsignedOperand(il, 0);
                     LoadOperand(il, 1);
-                    LoadOperand(il, 2);
+                    LoadUnsignedOperand(il, 2);
                     il.Emit(OpCodes.Call, impl);
                     StoreResult(il);
                     il.Emit(OpCodes.Ldnull);
@@ -109,9 +109,9 @@ namespace ZLR.VM
                         impl = ZMachine.GetMethodInfo(nameof(ZMachine.RestoreAuxiliary));
 
                         il.Emit(OpCodes.Ldarg_0);
-                        LoadOperand(il, 0);
+                        LoadUnsignedOperand(il, 0);
                         LoadOperand(il, 1);
-                        LoadOperand(il, 2);
+                        LoadUnsignedOperand(il, 2);
                         il.Emit(OpCodes.Call, impl);
                         StoreResult(il);
                     }
@@ -227,7 +227,7 @@ namespace ZLR.VM
             var impl = ZMachine.GetMethodInfo(nameof(ZMachine.PrintUnicode));
 
             il.Emit(OpCodes.Ldarg_0);
-            LoadOperand(il, 0);
+            LoadUnsignedOperand(il, 0);
             il.Emit(OpCodes.Call, impl);
         }
 
@@ -240,7 +240,7 @@ namespace ZLR.VM
 
             il.Emit(OpCodes.Ldarg_0);
             il.Emit(OpCodes.Ldfld, ioFI);
-            LoadOperand(il, 0);
+            LoadUnsignedOperand(il, 0);
             il.Emit(OpCodes.Callvirt, checkUnicodeMI);
             StoreResult(il);
         }
@@ -275,7 +275,7 @@ namespace ZLR.VM
 
                 il.Emit(OpCodes.Ldarg_0);
                 LoadOperand(il, 0);
-                LoadOperand(il, 1);
+                LoadUnsignedOperand(il, 1);
                 il.Emit(OpCodes.Call, impl);
             }
         }
@@ -287,7 +287,7 @@ namespace ZLR.VM
 
             il.Emit(OpCodes.Ldarg_0);
             LoadOperand(il, 0);
-            LoadOperand(il, 1);
+            LoadUnsignedOperand(il, 1);
             il.Emit(OpCodes.Call, impl);
             Branch(il, OpCodes.Brtrue, OpCodes.Brfalse);
         }

@@ -404,6 +404,16 @@ namespace ZLR.VM
             }
         }
 
+        /// <summary>
+        /// Loads an operand that's passed as a ushort or char: an address or a character. LoadOperand loads signed
+        /// words, and not every runtime truncates them when calling (Mono on ARM64 doesn't).
+        /// </summary>
+        private void LoadUnsignedOperand([NotNull] ILGenerator il, int num)
+        {
+            LoadOperand(il, num);
+            il.Emit(OpCodes.Conv_U2);
+        }
+
         private void StoreResult([NotNull] ILGenerator il)
         {
             if (resultStorage == -1)

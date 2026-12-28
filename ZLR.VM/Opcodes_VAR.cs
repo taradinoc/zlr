@@ -45,6 +45,7 @@ namespace ZLR.VM
 
             il.Emit(OpCodes.Ldarg_0);
             il.Emit(OpCodes.Ldloc, zm.TempWordLocal);
+            il.Emit(OpCodes.Conv_U2);
             il.Emit(OpCodes.Ldc_I4_2);
             il.Emit(OpCodes.Call, trapMemoryMI);
         }
@@ -76,6 +77,7 @@ namespace ZLR.VM
 
             il.Emit(OpCodes.Ldarg_0);
             il.Emit(OpCodes.Ldloc, zm.TempWordLocal);
+            il.Emit(OpCodes.Conv_U2);
             il.Emit(OpCodes.Ldc_I4_1);
             il.Emit(OpCodes.Call, trapMemoryMI);
         }
@@ -109,8 +111,8 @@ namespace ZLR.VM
             var impl = ZMachine.GetMethodInfo(nameof(ZMachine.ReadImplAsync));
 
             il.Emit(OpCodes.Ldarg_0);
-            LoadOperand(il, 0);
-            LoadOperand(il, 1);
+            LoadUnsignedOperand(il, 0);
+            LoadUnsignedOperand(il, 1);
             LoadOperand(il, 2);
             LoadOperand(il, 3);
             il.Emit(OpCodes.Ldc_I4, PC);
@@ -180,7 +182,7 @@ namespace ZLR.VM
                     System.Diagnostics.Debug.Assert(argc == 1);
 
                     il.Emit(OpCodes.Ldarg_0);
-                    LoadOperand(il, 0);
+                    LoadUnsignedOperand(il, 0);
                     il.Emit(OpCodes.Call, impl);
                 }
 
@@ -308,7 +310,7 @@ namespace ZLR.VM
             var impl = ZMachine.GetMethodInfo(nameof(ZMachine.GetCursorPos));
 
             il.Emit(OpCodes.Ldarg_0);
-            LoadOperand(il, 0);
+            LoadUnsignedOperand(il, 0);
             il.Emit(OpCodes.Call, impl);
         }
 
@@ -349,7 +351,7 @@ namespace ZLR.VM
 
             il.Emit(OpCodes.Ldarg_0);
             LoadOperand(il, 0);
-            LoadOperand(il, 1);
+            LoadUnsignedOperand(il, 1);
             il.Emit(OpCodes.Ldc_I4, PC + ZCodeLength);
             il.Emit(OpCodes.Call, impl);
             il.Emit(OpCodes.Ret);
@@ -418,7 +420,7 @@ namespace ZLR.VM
 
             il.Emit(OpCodes.Ldarg_0);
             LoadOperand(il, 0);
-            LoadOperand(il, 1);
+            LoadUnsignedOperand(il, 1);
             LoadOperand(il, 2);
             LoadOperand(il, 3);
             il.Emit(OpCodes.Call, impl);
@@ -455,9 +457,9 @@ namespace ZLR.VM
             var impl = ZMachine.GetMethodInfo(nameof(ZMachine.Tokenize));
 
             il.Emit(OpCodes.Ldarg_0);
-            LoadOperand(il, 0);
-            LoadOperand(il, 1);
-            LoadOperand(il, 2);
+            LoadUnsignedOperand(il, 0);
+            LoadUnsignedOperand(il, 1);
+            LoadUnsignedOperand(il, 2);
             LoadOperand(il, 3);
             il.Emit(OpCodes.Call, impl);
         }
@@ -468,10 +470,10 @@ namespace ZLR.VM
             var impl = ZMachine.GetMethodInfo(nameof(ZMachine.EncodeTextImpl));
 
             il.Emit(OpCodes.Ldarg_0);
-            LoadOperand(il, 0);
+            LoadUnsignedOperand(il, 0);
             LoadOperand(il, 1);
             LoadOperand(il, 2);
-            LoadOperand(il, 3);
+            LoadUnsignedOperand(il, 3);
             il.Emit(OpCodes.Call, impl);
         }
 
@@ -483,7 +485,7 @@ namespace ZLR.VM
                 var impl = ZMachine.GetMethodInfo(nameof(ZMachine.ZeroMemory));
 
                 il.Emit(OpCodes.Ldarg_0);
-                LoadOperand(il, 0);
+                LoadUnsignedOperand(il, 0);
                 LoadOperand(il, 2);
                 il.Emit(OpCodes.Call, impl);
             }
@@ -492,8 +494,8 @@ namespace ZLR.VM
                 var impl = ZMachine.GetMethodInfo(nameof(ZMachine.CopyTableImpl));
 
                 il.Emit(OpCodes.Ldarg_0);
-                LoadOperand(il, 0);
-                LoadOperand(il, 1);
+                LoadUnsignedOperand(il, 0);
+                LoadUnsignedOperand(il, 1);
                 LoadOperand(il, 2);
                 il.Emit(OpCodes.Call, impl);
             }
@@ -505,7 +507,7 @@ namespace ZLR.VM
             var impl = ZMachine.GetMethodInfo(nameof(ZMachine.PrintTableImpl));
 
             il.Emit(OpCodes.Ldarg_0);
-            LoadOperand(il, 0);
+            LoadUnsignedOperand(il, 0);
             LoadOperand(il, 1);
             LoadOperand(il, 2);
             LoadOperand(il, 3);

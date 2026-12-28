@@ -58,7 +58,7 @@ namespace ZLR.VM
             var impl = ZMachine.GetMethodInfo(nameof(ZMachine.GetPropLength));
 
             il.Emit(OpCodes.Ldarg_0);
-            LoadOperand(il, 0);
+            LoadUnsignedOperand(il, 0);
             il.Emit(OpCodes.Call, impl);
             StoreResult(il);
         }
