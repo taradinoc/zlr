@@ -1210,6 +1210,11 @@ namespace ZLR.VM
                 // new-style flags1
                 flags1 = 0; // depends on I/O capabilities
 
+                // Bit 1 means that pictures are available in V6. In other versions, keep the story file's value: old
+                // versions of the Inform library draw their own status line, and use it as in V3, to tell time from score.
+                if (zversion != 6)
+                    flags1 |= (byte)(GetByte(0x1) & 2);
+
                 if (io.ColorsAvailable)
                     flags1 |= 1;
                 if (io.BoldAvailable)

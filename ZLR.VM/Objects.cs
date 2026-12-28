@@ -149,8 +149,9 @@ namespace ZLR.VM
             return GetPropLength((ushort)addr) switch
             {
                 1 => GetByte(addr),
-                2 => GetWord(addr),
-                _ => throw new InvalidOperationException("Illegal get_prop on >2 byte property"),
+                // The standard leaves the result for longer properties unspecified. Old versions of the Inform library
+                // compare the first word of an additive property (a list of routines) to NULL.
+                _ => GetWord(addr),
             };
         }
 
